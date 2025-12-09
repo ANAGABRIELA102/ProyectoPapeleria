@@ -1,0 +1,77 @@
+<?php
+require_once('src/database/connection.php');
+header('Content-Type: application/json');
+
+$method = $_SERVER['REQUEST_METHOD'];
+$conn = ConexionDB::setConnection();
+
+switch ($method) {
+    case 'GET': // LISTAR
+        $query = "SELECT * FROM articulo";
+        $stmt = $conn->query($query);
+        $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        echo json_encode($data);
+        break;
+
+    case 'POST': // AGREGAR
+        $input = json_decode(file_get_contents("php://input"), true);
+
+        $query = "INSERT INTO articulo (nomArt, modelo, precioArticulo, stock, unidad, idClasificacion, idMarca)
+                  VALUES (:nomArt, :modelo, :precioArticulo, :stock, :unidad, :idClasificacion, :idMarca)";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([
+            ':nomArt' => $input['nomArt'],
+            ':modelo' => $input['modelo'],
+            ':precioArticulo' => $input['precioArticulo'],
+            ':stock' => $input['stock'],
+            ':unidad' => $input['unidad'],
+            ':idClasificacion' => $input['idClasificacion'],
+            ':idMarca' => $input['idMarca']
+        ]);
+
+        echo json_encode(["message" => "Artículo agregado correctamente"]);
+        break;
+
+    case 'PUT': // ACTUALIZAR
+        $input = json_decode(file_get_contents("php://input"), true);
+
+        $query = "UPDATE articulo 
+                  SET nomArt = :nomArt, 
+                      modelo = :modelo, 
+                      precioArticulo = :precioArticulo, 
+                      stock = :stock, 
+                      unidad = :unidad, 
+                      idClasificacion = :idClasificacion, 
+                      idMarca = :idMarca 
+                  WHERE idArticulo = :idArticulo";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([
+            ':nomArt' => $input['nomArt'],
+            ':modelo' => $input['modelo'],
+            ':precioArticulo' => $input['precioArticulo'],
+            ':stock' => $input['stock'],
+            ':unidad' => $input['unidad'],
+            ':idClasificacion' => $input['idClasificacion'],
+            ':idMarca' => $input['idMarca'],
+            ':idArticulo' => $input['idArticulo']
+        ]);
+
+        echo json_encode(["message" => "Artículo actualizado correctamente"]);
+        break;
+
+    case 'DELETE': // ELIMINAR
+        $input = json_decode(file_get_contents("php://input"), true);
+
+        $query = "DELETE FROM articulo WHERE idArticulo = :idArticulo";
+        $stmt = $conn->prepare($query);
+        $stmt->execute([':idArticulo' => $input['idArticulo']]);
+
+        echo json_encode(["message" => "Artículo eliminado correctamente"]);
+        break;
+
+    default:
+        echo json_encode(["error" => "Método no permitido"]);
+}
+
+$conn = null; // Cerrar conexión PDO
+?>

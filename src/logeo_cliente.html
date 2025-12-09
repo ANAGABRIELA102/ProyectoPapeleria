@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - El Triunfo</title>
+    <link rel="stylesheet" href="css/catalogo_cliente.css">
+    <link rel="icon" href="../imagenes/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="catalogo-header">
+        <div class="header-container">
+            <div class="logo-section">
+                <img src="../imagenes/logo.png" alt="Logo El Triunfo" class="logo animated-logo">
+                <h1 class="catalogo-title">El Triunfo - Papelería</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="mostrarSeccion('catalogo')">
+                    📋 Catálogo
+                </button>
+                <button class="nav-btn" onclick="mostrarSeccion('favoritos')">
+                    ❤️ Favoritos
+                    <span class="favoritos-count" id="favoritosCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Barra de búsqueda y filtros -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Buscar productos...">
+                <button class="clear-search" id="clearSearch">×</button>
+            </div>
+
+            <div class="filter-controls">
+                <select id="categoriaFilter" class="filter-select">
+                    <option value="">Todas las categorías</option>
+                </select>
+
+                <select id="marcaFilter" class="filter-select">
+                    <option value="">Todas las marcas</option>
+                </select>
+
+                <select id="ordenFilter" class="filter-select">
+                    <option value="nombre">Ordenar por nombre</option>
+                    <option value="precio-asc">Precio: Menor a mayor</option>
+                    <option value="precio-desc">Precio: Mayor a menor</option>
+                    <option value="popular">Más populares</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <main class="main-container">
+        <!-- Sección Catálogo -->
+        <section id="catalogoSection" class="content-section active">
+            <div class="section-header">
+                <h2>Nuestros Productos</h2>
+                <div class="results-info" id="resultsInfo">
+                    Mostrando <span id="productsCount">0</span> productos
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <div class="loading">Cargando productos...</div>
+            </div>
+        </section>
+
+        <!-- Sección Favoritos -->
+        <section id="favoritosSection" class="content-section">
+            <div class="section-header">
+                <h2>Mis Productos Favoritos</h2>
+                <div class="favoritos-info" id="favoritosInfo">
+                    Tienes <span id="favoritosTotal">0</span> productos favoritos
+                </div>
+            </div>
+
+            <div class="favoritos-grid" id="favoritosGrid">
+                <div class="empty-favoritos">
+                    <div class="empty-icon">❤️</div>
+                    <h3>No tienes productos favoritos</h3>
+                    <p>Agrega productos a favoritos haciendo clic en el corazón</p>
+                    <button class="btn-primary" onclick="mostrarSeccion('catalogo')">
+                        Explorar Catálogo
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de producto -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon"></div>
+                <h3 class="modal-title" id="modalProductName"></h3>
+                <button class="close-btn" onclick="cerrarModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product-info">
+                    <div class="product-details">
+                        <div class="product-price-modal" id="modalProductPrice"></div>
+                        <div class="product-stock-modal" id="modalProductStock"></div>
+                        <div class="product-detail-item">
+                            <span class="detail-label">Marca:</span>
+                            <span class="detail-value" id="modalProductBrand"></span>
+                        </div>
+                        <div class="product-detail-item">
+                            <span class="detail-label">Categoría:</span>
+                            <span class="detail-value" id="modalProductCategory"></span>
+                        </div>
+                        <div class="product-detail-item">
+                            <span class="detail-label">Modelo:</span>
+                            <span class="detail-value" id="modalProductModel"></span>
+                        </div>
+                        <div class="product-detail-item">
+                            <span class="detail-label">Unidad:</span>
+                            <span class="detail-value" id="modalProductUnit"></span>
+                        </div>
+                        <div class="product-detail-item">
+                            <span class="detail-label">Disponibilidad:</span>
+                            <span class="detail-value" id="modalProductStockText"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-favorite" id="modalFavoriteBtn">
+                        🤍 Agregar a Favoritos
+                    </button>
+                    <button class="btn-close" onclick="cerrarModal()">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes flotantes -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script src="js/catalogo_cliente.js"></script>
+</body>
+
+</html>

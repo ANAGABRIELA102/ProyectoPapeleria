@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - Administrador</title>
+    <link rel="stylesheet" href="css/administracion.css">
+    <link rel="icon" href="../imagenes/logo.png" type="image/x-icon">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="logo-container">
+            <img src="../imagenes/logo.png" alt="Logo El Triunfo" class="logo">
+            <h1 class="admin-title">Sistema de Inventario - Administrador</h1>
+        </div>
+        <div class="user-info">
+            <span>Bienvenido,
+                <?php echo htmlspecialchars($admin['nombreCompleto']); ?>
+            </span>
+            <button class="logout-btn" onclick="logout()">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Gestión de Productos</h2>
+                <button class="add-product-btn" onclick="abrirModalCrear()">
+                    ＋ Agregar Nuevo Producto
+                </button>
+            </div>
+
+            <!-- Barra de búsqueda -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input"
+                        placeholder="Buscar productos por nombre, modelo o marca...">
+                    <button class="clear-search" id="clearSearch" style="display: none;">×</button>
+                    <span class="search-icon" onclick="buscarProductos()">🔍</span>
+                </div>
+                <div class="result-count" id="resultCount">Mostrando 0 productos</div>
+            </div>
+
+            <!-- Mensajes -->
+            <div id="messageContainer"></div>
+
+            <!-- Grid de productos -->
+            <div class="products-grid" id="productsGrid">
+                <div class="loading">Cargando productos...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para editar producto -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Editar Producto</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+
+                <div class="form-group">
+                    <label for="editNombre">Nombre del Producto:</label>
+                    <input type="text" id="editNombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editModelo">Modelo:</label>
+                    <input type="text" id="editModelo" name="modelo">
+                </div>
+
+                <div class="form-group">
+                    <label for="editPrecio">Precio:</label>
+                    <input type="number" id="editPrecio" name="precio" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editStock">Stock:</label>
+                    <input type="number" id="editStock" name="stock" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editUnidad">Unidad:</label>
+                    <input type="text" id="editUnidad" name="unidad">
+                </div>
+
+                <div class="form-group">
+                    <label for="editMarca">Marca:</label>
+                    <select id="editMarca" name="idMarca" required>
+                        <option value="">Seleccionar marca</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editClasificacion">Clasificación:</label>
+                    <select id="editClasificacion" name="idClasificacion" required>
+                        <option value="">Seleccionar clasificación</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="submit-btn">Actualizar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para crear producto -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Crear Nuevo Producto</h3>
+                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <form id="createProductForm">
+                <div class="form-group">
+                    <label for="createNombre">Nombre del Producto:</label>
+                    <input type="text" id="createNombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="createModelo">Modelo:</label>
+                    <input type="text" id="createModelo" name="modelo">
+                </div>
+
+                <div class="form-group">
+                    <label for="createPrecio">Precio:</label>
+                    <input type="number" id="createPrecio" name="precio" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="createStock">Stock:</label>
+                    <input type="number" id="createStock" name="stock" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="createUnidad">Unidad:</label>
+                    <input type="text" id="createUnidad" name="unidad">
+                </div>
+
+                <div class="form-group">
+                    <label for="createMarca">Marca:</label>
+                    <select id="createMarca" name="idMarca" required>
+                        <option value="">Seleccionar marca</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="createClasificacion">Clasificación:</label>
+                    <select id="createClasificacion" name="idClasificacion" required>
+                        <option value="">Seleccionar clasificación</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeCreateModal()">Cancelar</button>
+                    <button type="submit" class="submit-btn">Crear Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/administracion.js"></script>
+</body>
+
+
+</html>

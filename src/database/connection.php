@@ -5,9 +5,9 @@ class ConexionDB
     public static function setConnection()
     {
         $host = "localhost";
-        $dbname = 'EL_TRIUNFO';
+        $dbname = 'eltriunfo';
         $user = 'root';
-        $pass = 'mariadebe';
+        $pass = 'aorf2024';
         $charset = 'utf8mb4';
         $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
         $options = [
